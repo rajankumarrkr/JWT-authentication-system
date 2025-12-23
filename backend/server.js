@@ -14,15 +14,15 @@ connectDB();
 const app = express();
 
 // Middleware
-app.use(express.json()); // Parse JSON bodies
-app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
-app.use(cookieParser()); // Parse cookies
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 // CORS configuration
 app.use(
   cors({
-    origin: 'http://localhost:5173', // Frontend URL
-    credentials: true, // Allow cookies
+    origin: 'http://localhost:5173',
+    credentials: true,
   })
 );
 
@@ -34,7 +34,11 @@ app.get('/', (req, res) => {
   });
 });
 
-// Routes will be added here in Phase 3
+// Import routes
+const authRoutes = require('./routes/authRoutes');
+
+// Use routes
+app.use('/api/auth', authRoutes);
 
 // Start server
 const PORT = process.env.PORT || 5000;
